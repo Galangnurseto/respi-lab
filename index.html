@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RESPI-LAB: Petualangan Bernapas</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0b2a45; font-family: Arial, sans-serif; }
+    .wrap { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+    #game { width: min(100vw, calc((100vh - 40px) * 16 / 9)); aspect-ratio: 16 / 9; background: #7CC8FF; }
+    #game ruffle-player, #game ruffle-object { width: 100%; height: 100%; display: block; }
+    .info { color: #cfe3f5; font-size: 13px; }
+  </style>
+  <!-- Ruffle: emulator Flash yang menjalankan file SWF di browser modern -->
+  <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+</head>
+<body>
+  <div class="wrap">
+    <div id="game"></div>
+    <div class="info">RESPI-LAB: Petualangan Bernapas &middot; Media pembelajaran sistem pernapasan SMA kelas XI</div>
+  </div>
+  <script>
+    window.RufflePlayer = window.RufflePlayer || {};
+    window.RufflePlayer.config = {
+      autoplay: "on",
+      unmuteOverlay: "hidden",
+      letterbox: "on",
+      quality: "high",
+      contextMenu: "on"
+    };
+    window.addEventListener("load", function () {
+      var ruffle = window.RufflePlayer.newest();
+      var player = ruffle.createPlayer();
+      document.getElementById("game").appendChild(player);
+      // Nama file SWF harus sama persis dengan file yang di-upload
+      (player.ruffle ? player.ruffle() : player).load("respi-lab.swf");
+    });
+  </script>
+</body>
+</html>
